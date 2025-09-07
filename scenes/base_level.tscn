@@ -1,0 +1,166 @@
+[gd_scene load_steps=20 format=3 uid="uid://c5od31sdxdi0o"]
+
+[ext_resource type="MeshLibrary" uid="uid://mjbmrh7qsuk4" path="res://mesh_libraries/SpaceLibrary.tres" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://dsjj38p1maiaw" path="res://ray_picker_camera/ray_picker_camera.tscn" id="1_oox4p"]
+[ext_resource type="PackedScene" uid="uid://ci1mgb2m4aeny" path="res://base/base.tscn" id="3_0n1tn"]
+[ext_resource type="PackedScene" uid="uid://c8w2pyvw8l81j" path="res://enemy/enemy.tscn" id="3_3aqo6"]
+[ext_resource type="Script" uid="uid://dvgqmu17wtdwi" path="res://scenes/enemy_path.gd" id="3_rlct4"]
+[ext_resource type="Script" uid="uid://cx357xwkeo0ye" path="res://scenes/turret_manager.gd" id="5_k2uud"]
+[ext_resource type="PackedScene" uid="uid://c42oedagbw6g7" path="res://turret/turret.tscn" id="6_3aqo6"]
+[ext_resource type="FontFile" uid="uid://dph4hqqmegobk" path="res://assets/fonts/Asap-Italic-VariableFont_wdth,wght.ttf" id="8_b0lsh"]
+[ext_resource type="Script" uid="uid://q2kcdonjcvl6" path="res://scenes/bank.gd" id="8_earhg"]
+[ext_resource type="PackedScene" uid="uid://84rp2ork33dp" path="res://difficulty_manager/difficulty_manager.tscn" id="9_u6ue0"]
+[ext_resource type="PackedScene" uid="uid://dvy6c13m7xs6b" path="res://UI/victory_layer.tscn" id="10_fal5o"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlb1v"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_6tisa"]
+sky_material = SubResource("ProceduralSkyMaterial_rlb1v")
+
+[sub_resource type="Environment" id="Environment_dbkse"]
+background_mode = 2
+sky = SubResource("Sky_6tisa")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbkse"]
+albedo_color = Color(0.560784, 0.6, 0.301961, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_0n1tn"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -22.1783, -0.00494003, 5.87727, -0.94562, 0.000709534, 1.20727, 0.94562, -0.000709534, -1.20727, 13.8974, -0.00402832, 6.18543, 1.39282, 0.000591278, 1.86322, -1.39282, -0.000591278, -1.86322, 13.8533, 0.00213623, -1.91544, 1.09476, -0.00207138, 2.43985, -1.09476, 0.00207138, -2.43985, -10.0961, 0.00208282, -1.8932, 0, 0, 0, 0, 0, 0, -10.1741, 0.00542068, -6.91768),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fal5o"]
+albedo_color = Color(0.360784, 0.360784, 0.360784, 1)
+
+[sub_resource type="Theme" id="Theme_sgjkq"]
+default_font = ExtResource("8_b0lsh")
+
+[sub_resource type="LabelSettings" id="LabelSettings_rlct4"]
+font_size = 64
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BaseLevel" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dbkse")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(100, 2, 100)
+material = SubResource("StandardMaterial3D_dbkse")
+
+[node name="RayPickerCamera" parent="." node_paths=PackedStringArray("grid_map", "turret_manager") instance=ExtResource("1_oox4p")]
+transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, 15, 8.5)
+grid_map = NodePath("../GridMap")
+turret_manager = NodePath("../TurretManager")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_6tisa")
+cell_size = Vector3(4, 4, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65535, 65534, 655360, 65535, 2, 1048578, 65531, 65535, 1441795, 4, 65535, 655360, 65531, 65534, 655363, 65532, 65534, 1048578, 0, 65534, 655360, 4, 65534, 655360, 3, 65534, 655360, 2, 65534, 1048579, 1, 65534, 655360, 65531, 0, 1048578, 65531, 2, 1441795, 65532, 2, 2, 65533, 2, 655360, 65534, 2, 655360, 0, 2, 655360, 1, 2, 655360, 2, 2, 655360, 3, 2, 655363, 4, 0, 655360, 4, 1, 1048578, 4, 2, 1048578, 65532, 65535, 655360, 65532, 0, 3, 65533, 0, 655360, 65534, 0, 655360, 65535, 0, 655360, 0, 0, 655360, 1, 0, 1441795, 2, 0, 655360, 65534, 65534, 3, 4, 65533, 2, 3, 65532, 1441794, 65534, 65533, 655362, 65535, 65532, 1048578, 1, 65532, 2, 0, 65532, 2, 2, 65533, 1441794, 0, 65533, 655363, 65535, 65533, 1048579, 3, 65533, 3, 1, 65533, 1441795, 65531, 65533, 1441794, 65532, 65533, 655362, 65532, 65532, 1048578, 65533, 65532, 1441794, 65534, 65532, 655362, 65531, 65532, 2, 5, 65532, 1048578, 4, 65532, 1048578, 5, 65533, 1048578, 5, 65534, 1048578, 5, 65535, 1048578, 5, 0, 1048578, 5, 1, 1048578, 6, 1, 1048578, 6, 0, 1048578, 6, 65535, 1048578, 6, 65534, 1048578, 7, 65534, 1048578, 7, 65533, 1048578, 6, 65533, 1048578, 6, 65532, 1048578, 7, 65532, 1048578, 2, 65532, 1048578, 65531, 65531, 1048578, 65532, 65531, 1048578, 65533, 65531, 1048578, 65534, 65531, 1048578, 65535, 65531, 1048578, 0, 65531, 1048578, 1, 65531, 1048578, 2, 65531, 1048578, 3, 65531, 1048578, 3, 65530, 1048578, 4, 65530, 1048578, 5, 65530, 1048578, 6, 65530, 1048578, 7, 65530, 1048578, 7, 65531, 1048578, 6, 65531, 1048578, 5, 65531, 1048578, 4, 65531, 1048578, 2, 65530, 1048578, 1, 65530, 1048578, 0, 65530, 1048578, 65535, 65530, 1048578, 65534, 65530, 1048578, 65533, 65530, 1048578, 65532, 65530, 1048578, 65531, 65530, 1048578, 65530, 0, 1048578, 65529, 0, 1048578, 65529, 65535, 1048578, 65529, 65534, 1048578, 65529, 65533, 1048578, 65529, 65532, 1048578, 65529, 65531, 1048578, 65529, 65530, 1048578, 65529, 65529, 1048578, 65530, 65529, 1048578, 65530, 65530, 1048578, 65530, 65531, 1048578, 65530, 65532, 1048578, 65530, 65533, 1048578, 65530, 65534, 1048578, 65530, 65535, 1048578)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="EnemyPath" type="Path3D" parent="." node_paths=PackedStringArray("difficulty_manager", "victory_layer")]
+curve = SubResource("Curve3D_0n1tn")
+script = ExtResource("3_rlct4")
+enemy_scene = ExtResource("3_3aqo6")
+difficulty_manager = NodePath("../DifficultyManager")
+victory_layer = NodePath("../VictoryLayer")
+
+[node name="Road" type="CSGPolygon3D" parent="EnemyPath"]
+polygon = PackedVector2Array(-1, 0, -1, 0.1, 1, 0.1, 1, 0)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 0.5
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = true
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_fal5o")
+
+[node name="LeftEdge" type="CSGPolygon3D" parent="EnemyPath"]
+polygon = PackedVector2Array(-1.1, 0, -1.1, 0.15, -0.9, 0.15, -0.9, 0.15)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 0.5
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = true
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="RightEdge" type="CSGPolygon3D" parent="EnemyPath"]
+polygon = PackedVector2Array(0.9, 0, 0.9, 0.15, 1.1, 0.15, 1.1, 0)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 0.5
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = true
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="Timer" type="Timer" parent="EnemyPath"]
+wait_time = 2.0
+autostart = true
+
+[node name="Base" parent="." instance=ExtResource("3_0n1tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.174, 0, -6.918)
+
+[node name="TurretManager" type="Node3D" parent="." node_paths=PackedStringArray("enemy_path")]
+script = ExtResource("5_k2uud")
+turret = ExtResource("6_3aqo6")
+enemy_path = NodePath("../EnemyPath")
+
+[node name="Bank" type="MarginContainer" parent="." groups=["bank"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_sgjkq")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("8_earhg")
+
+[node name="Label" type="Label" parent="Bank"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Placeholder"
+label_settings = SubResource("LabelSettings_rlct4")
+uppercase = true
+
+[node name="DifficultyManager" parent="." instance=ExtResource("9_u6ue0")]
+
+[node name="VictoryLayer" parent="." instance=ExtResource("10_fal5o")]
+
+[connection signal="timeout" from="EnemyPath/Timer" to="EnemyPath" method="spawn_enemy"]
+[connection signal="stop_spawning_enemies" from="DifficultyManager" to="EnemyPath" method="_on_difficulty_manager_stop_spawning_enemies"]

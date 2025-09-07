@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://ci1mgb2m4aeny"]
+
+[ext_resource type="Script" uid="uid://cuxfowno0126l" path="res://base/base.gd" id="1_mftly"]
+[ext_resource type="FontFile" uid="uid://dph4hqqmegobk" path="res://assets/fonts/Asap-Italic-VariableFont_wdth,wght.ttf" id="2_1ggjv"]
+[ext_resource type="PackedScene" uid="uid://bq6l3cyybjhop" path="res://assets/models/Base.glb" id="2_m7viw"]
+
+[node name="Base" type="Node3D" groups=["base"]]
+script = ExtResource("1_mftly")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.89211, 0)
+billboard = 1
+text = "Test"
+font = ExtResource("2_1ggjv")
+font_size = 500
+outline_size = 100
+
+[node name="Base" parent="." instance=ExtResource("2_m7viw")]
